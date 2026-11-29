@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# sigmaos-rl-probe — SigmaOS resource/load probe.
+#
+# Quick system resource snapshot: CPU load, memory, disk, top processes.
+# Useful for RL/training workload pre-flight checks.
+#
+# Usage:
+#   sigmaos-rl-probe            One-shot summary
+#   sigmaos-rl-probe --watch N  Repeat every N seconds
+set -euo pipefail
+
+usage() { sed -n '2,10p' "$0"; }
+
+snapshot() {
+    echo "== sigmaos-rl-probe $(date '+%F %T') =="
+    echo "-- load --"; uptime
+    echo "-- memory --"; free -h | head -2
+    echo "-- disk / --"; df -h / | tail -1
+    echo "-- top cpu --"; ps -eo pcpu,comm --sort=-pcpu | head -6
+    echo "-- top mem --"; ps -eo pmem,rss,comm --sort=-rss | head -6
+    echo "-- gpu (if present) --"; command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi --query-gpu=name,utilization.gpu,memory.used --format=csv,noheader || echo "  no nvidia-smi"
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then usage; exit 0; fi
+if [[ "${1:-}" == "--watch" && -n "${2:-}" ]]; then
+    while true; do clear; snapshot; sleep "$2"; done
+fi
+snapshot

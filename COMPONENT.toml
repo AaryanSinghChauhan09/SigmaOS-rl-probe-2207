@@ -1,0 +1,30 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-rl-probe"
+kind = "cli_tool"
+version = "1.0.0"
+format = "source"
+id = "sigmaos-rl-probe"
+license = "GPL-3.0-or-later"
+description = "System resource/load probe for workload pre-flight checks."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["resource_probe"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; subcommands verified"
+next_milestone = "integration with component lifecycle"
+
+[capabilities]
+contract_version = "1.0.0"
+principles = ["DRY", "KISS", "SOLID"]
