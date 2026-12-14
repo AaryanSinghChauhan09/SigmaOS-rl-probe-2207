@@ -21,8 +21,25 @@ snapshot() {
     echo "-- gpu (if present) --"; command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi --query-gpu=name,utilization.gpu,memory.used --format=csv,noheader || echo "  no nvidia-smi"
 }
 
-if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then usage; exit 0; fi
-if [[ "${1:-}" == "--watch" && -n "${2:-}" ]]; then
-    while true; do clear; snapshot; sleep "$2"; done
+if [[ $# -eq 0 ]]; then
+    snapshot
+    exit 0
 fi
-snapshot
+
+case "$1" in
+    -h|--help)
+        usage
+        exit 0
+        ;;
+    --watch)
+        if [[ ! "${2:-}" =~ ^[0-9]+$ ]]; then
+            echo "usage: sigmaos-rl-probe --watch <seconds>" >&2
+            exit 2
+        fi
+        while true; do clear; snapshot; sleep "$2"; done
+        ;;
+    *)
+        usage >&2
+        exit 2
+        ;;
+esac
