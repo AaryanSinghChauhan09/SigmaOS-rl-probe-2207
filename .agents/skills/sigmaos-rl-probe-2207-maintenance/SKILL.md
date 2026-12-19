@@ -1,6 +1,6 @@
 ---
 name: sigmaos-rl-probe-2207-maintenance
-description: Maintain SigmaOS-rl-probe-2207 (sigmaos): System resource/load probe for workload pre-flight checks.
+description: "Maintain SigmaOS-rl-probe-2207 (sigmaos): System resource/load probe for workload pre-flight checks."
 ---
 
 # SigmaOS-rl-probe-2207 Maintenance & Parity Skill
