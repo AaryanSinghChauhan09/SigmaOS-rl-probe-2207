@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-rl-probe-2207
 - **Description:** System resource/load probe for workload pre-flight checks.
-- **Implementation:** Shell tool(s): sigmaos-rl-probe
+- **Implementation:** shell tool(s): `sigmaos-rl-probe`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
