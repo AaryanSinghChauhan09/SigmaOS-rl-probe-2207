@@ -4,7 +4,7 @@ System resource/load probe for workload pre-flight checks.
 
 ## Overview
 
-`SigmaOS-rl-probe-2207` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-rl-probe-2207` — System resource/load probe for workload pre-flight checks. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
