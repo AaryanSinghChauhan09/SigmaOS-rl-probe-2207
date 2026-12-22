@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  resource_probe
+- Provides:  `resource_probe`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
