@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-rl-probe"
+name = "SigmaOS-rl-probe-2207"
 kind = "cli_tool"
 version = "1.0.0"
 format = "source"
